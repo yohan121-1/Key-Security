@@ -1044,3 +1044,10 @@ a:focus-visible {
         transition-duration: 0.01ms !important;
     }
 }
+/* MASQUER LE CARROUSEL SUR MOBILE */
+
+@media (max-width: 520px) {
+    .hero-visual {
+        display: none;
+    }
+}
