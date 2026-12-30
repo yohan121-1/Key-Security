@@ -416,3 +416,22 @@
         padding: 14px;
     }
 }
+@media (max-width: 520px) {
+    .option-card {
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .option-symbol {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 11px;
+        letter-spacing: 0;
+        margin-left: auto;
+    }
+
+    .option-copy {
+        flex: 1;
+        min-width: 0;
+    }
+}
