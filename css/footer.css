@@ -1,0 +1,208 @@
+
+/* ==========================================
+   KEY'SECURITY — FOOTER
+   Direction : Cyber Premium
+========================================== */
+
+.site-footer {
+    position: relative;
+
+    width: 100%;
+    margin-top: 70px;
+    padding: 55px 35px 25px;
+
+    border-top: 1px solid var(--border);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(22, 140, 145, 0.07),
+            transparent 65%
+        ),
+        rgba(9, 13, 18, 0.85);
+}
+
+.footer-inner {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+
+/* PARTIE PRINCIPALE */
+
+.footer-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+
+    padding-bottom: 42px;
+}
+
+
+/* IDENTITÉ */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-logo {
+    display: block;
+
+    width: 215px;
+    max-height: 75px;
+
+    object-fit: contain;
+    object-position: left center;
+
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    max-width: 350px;
+
+    color: var(--text-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* CONTACT */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.footer-label {
+    color: var(--secondary);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--text);
+
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 31px;
+    height: 31px;
+
+    border: 1px solid var(--border-highlight);
+    border-radius: 50%;
+
+    color: var(--primary);
+
+    font-size: 17px;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-contact-link:hover {
+    color: var(--primary-hover);
+}
+
+.footer-contact-link:hover .footer-arrow {
+    background: var(--primary);
+    color: #ffffff;
+    transform: translate(3px, -3px);
+}
+
+
+/* PARTIE INFÉRIEURE */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+}
+
+.footer-copyright,
+.footer-author {
+    color: var(--text-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-author span {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .site-footer {
+        margin-top: 45px;
+        padding: 40px 23px 22px;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 30px;
+
+        padding-bottom: 30px;
+    }
+
+    .footer-logo {
+        width: 185px;
+        max-height: 65px;
+    }
+
+    .footer-contact-link {
+        font-size: 17px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+    .footer-copyright,
+    .footer-author {
+        font-size: 11px;
+    }
+
+}

@@ -1,0 +1,91 @@
+/* ==========================================
+   KEY'SECURITY — VÉRIFICATION DES FUITES
+========================================== */
+
+.breach-checker {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.breach-button {
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--primary);
+    background: rgba(22, 140, 145, 0.1);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.breach-button:hover:not(:disabled) {
+    border-color: var(--primary-hover);
+    background: var(--primary);
+}
+
+.breach-button:focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 3px;
+}
+
+.breach-button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.breach-note {
+    margin-top: 9px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.breach-status {
+    margin-top: 13px;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.breach-status[hidden] {
+    display: none;
+}
+
+.breach-title {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Mêmes rouge et vert que la jauge de l'analyseur. */
+.breach-status--found {
+    border-color: #C94F55;
+    background: rgba(201, 79, 85, 0.1);
+}
+
+.breach-status--safe {
+    border-color: #36B982;
+    background: rgba(54, 185, 130, 0.08);
+}
+
+.breach-status--error {
+    border-color: var(--secondary);
+    background: rgba(197, 166, 107, 0.07);
+}
+
+@media (max-width: 600px) {
+    .breach-button {
+        width: 100%;
+    }
+}
+/* Résultat de la vérification : texte agrandi */
+.breach-status {
+    font-size: 20px;
+}
+
+.breach-title {
+    font-size: 20px;
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Key'Security : analysez et générez des mots de passe sécurisés.">
+    <meta name="theme-color" content="#090D12">
+    <title>Key'Security — Sécurité des mots de passe</title>
+
+    <!-- TYPOGRAPHIES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/analyzer.css">
+    <link rel="stylesheet" href="css/generator.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/language.css">
+    <link rel="stylesheet" href="css/breach-checker.css">
+
+    <!-- TRADUCTIONS ET JAVASCRIPT -->
+    <script src="js/translations.js" defer></script>
+    <script src="js/language.js" defer></script>
+    <script src="js/patterns.js" defer></script>
+    <script src="js/analyzer.js" defer></script>
+    <script src="js/breach-checker.js" defer></script>
+    <script src="js/generator.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/hero-carousel.js" defer></script>
+</head>
+<body>
+
+    <!-- ÉCRAN DE SÉLECTION AFFICHÉ LORS DE LA PREMIÈRE VISITE -->
+    <div id="language-overlay" class="language-overlay" hidden>
+        <div class="language-selection-card">
+            <img src="assets/images/blanc.svg" alt="Key'Security" class="language-selection-logo">
+            <div class="gold-divider" aria-hidden="true"></div>
+            <h1 data-i18n="chooseLanguage">Choisissez votre langue</h1>
+            <p data-i18n="languagePrompt">Sélectionnez la langue dans laquelle vous souhaitez utiliser Key'Security.</p>
+            <div id="language-options" class="language-options"></div>
+        </div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="#accueil" class="logo" aria-label="Key'Security - Accueil">
+                <img src="assets/images/blanc.svg" alt="Key'Security" class="logo-image">
+            </a>
+
+            <div class="nav-links">
+                <a href="#accueil" data-i18n="navHome">Accueil</a>
+                <a href="#analyzer" data-i18n="navAnalyzer">Analyseur</a>
+                <a href="#generator" data-i18n="navGenerator">Générateur</a>
+            </div>
+
+            <button type="button" id="language-toggle" class="language-toggle" aria-label="Changer de langue" aria-expanded="false" aria-controls="language-menu"><span class="language-toggle-flag" aria-hidden="true"><img src="assets/flags/fr.svg" alt=""></span><span class="language-toggle-name">Français</span></button>
+            <div id="language-menu" class="language-menu" hidden>
+                <div class="language-menu-title" data-i18n="languageMenu">Changer de langue</div>
+                <div id="language-menu-options" class="language-menu-options"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ACCUEIL -->
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <div class="gold-divider" aria-hidden="true"></div>
+                <h1><span class="hero-title-main" data-i18n="heroTitle">La sécurité commence</span><span data-i18n="heroTitleAccent">par vos mots de passe.</span></h1>
+                <p data-i18n="heroDescription">Analysez la robustesse de vos mots de passe et générez de nouvelles clés de sécurité. Une approche simple et efficace pour renforcer votre sécurité numérique.</p>
+                <div class="hero-buttons">
+                    <a href="#analyzer" class="btn btn-primary" data-i18n="heroAnalyze">Analyser un mot de passe</a>
+                    <a href="#generator" class="btn btn-secondary" data-i18n="heroGenerate">Générer un mot de passe</a>
+                </div>
+            </div>
+
+            <!-- CARROUSEL DE PRÉVENTION -->
+            <div class="hero-visual">
+                <div class="security-card">
+                    <div class="carousel-topline"><span class="carousel-category" id="carousel-category">STATISTIQUE</span></div>
+                    <div class="carousel-window" aria-live="off">
+                        <div class="carousel-message" id="carousel-message">
+                            <div class="carousel-number" id="carousel-number">60 %</div>
+                            <h2 id="carousel-title">Des violations de données impliquent un facteur humain.</h2>
+                            <p id="carousel-description">Cela comprend notamment les identifiants compromis et l'ingénierie sociale.</p>
+                            <span class="carousel-source" id="carousel-source">Source : Verizon · DBIR 2025</span>
+                        </div>
+                    </div>
+                    <div class="carousel-footer">
+                        <span class="carousel-counter" id="carousel-counter">01 <span>/ 05</span></span>
+                        <div class="carousel-progress" aria-hidden="true"><span class="carousel-progress-bar" id="carousel-progress-bar"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYSEUR -->
+        <section id="analyzer" class="section analyzer-section">
+            <div class="section-heading">
+                <div class="gold-divider" aria-hidden="true"></div>
+                <h2 data-i18n="analyzerTitle">Analyseur de mots de passe</h2>
+            </div>
+            <div class="tool-card analyzer-card">
+                <label for="password-input" data-i18n="passwordLabel">Votre mot de passe</label>
+                <div class="password-field">
+                    <input type="password" id="password-input" placeholder="Saisissez votre mot de passe" data-i18n-placeholder="passwordPlaceholder" autocomplete="off" spellcheck="false">
+                    <button type="button" id="toggle-password" data-i18n="show">Afficher</button>
+                </div>
+                <div id="analysis-result" class="result-container" aria-live="polite">
+                    <p class="result-placeholder" data-i18n="resultPlaceholder">Votre résultat apparaîtra ici après l'analyse.</p>
+                </div>
+                <div class="breach-checker">
+                    <button type="button" id="breach-button" class="btn breach-button" data-i18n="breachButton">Vérifier si ce mot de passe a fuité</button>
+                    <p>  </p>
+                    <p>  </p>
+                    <div id="breach-status" class="breach-status" role="status" hidden></div>
+                </div>
+                <p class="privacy-note" data-i18n="privacy">L'analyse est effectuée localement dans votre navigateur. Votre mot de passe n'est pas envoyé à un serveur.</p>
+            </div>
+        </section>
+
+        <!-- GÉNÉRATEUR -->
+        <section id="generator" class="section generator-section">
+            <div class="section-heading">
+                <div class="gold-divider" aria-hidden="true"></div>
+                <h2 data-i18n="generatorTitle">Générateur de mots de passe</h2>
+            </div>
+            <div class="tool-card generator-card">
+                <div class="generator-block">
+                    <div class="control-heading">
+                        <label for="password-length" data-i18n="lengthLabel">Longueur du mot de passe</label>
+                        <span class="length-badge"><span id="length-value">20</span> <span data-i18n="characters">caractères</span></span>
+                    </div>
+                    <input type="range" id="password-length" min="8" max="128" value="20">
+                    <div class="range-labels"><span>8 <span data-i18n="characters">caractères</span></span><span>128 <span data-i18n="characters">caractères</span></span></div>
+                </div>
+
+                <div class="generator-block">
+                    <div class="generator-section-title">
+                        <h3 data-i18n="composition">Composition du mot de passe</h3>
+                        <p data-i18n="compositionHint">Sélectionnez les catégories de caractères à inclure.</p>
+                    </div>
+                    <div class="options-list">
+                        <label class="option-card" for="uppercase"><input type="checkbox" id="uppercase" checked><span class="custom-check" aria-hidden="true"></span><span class="option-copy"><strong data-i18n="uppercase">Majuscules</strong></span><span class="option-symbol">Aa</span></label>
+                        <label class="option-card" for="lowercase"><input type="checkbox" id="lowercase" checked><span class="custom-check" aria-hidden="true"></span><span class="option-copy"><strong data-i18n="lowercase">Minuscules</strong></span><span class="option-symbol">ab</span></label>
+                        <label class="option-card" for="numbers"><input type="checkbox" id="numbers" checked><span class="custom-check" aria-hidden="true"></span><span class="option-copy"><strong data-i18n="numbers">Chiffres</strong></span><span class="option-symbol">09</span></label>
+                        <label class="option-card" for="symbols"><input type="checkbox" id="symbols" checked><span class="custom-check" aria-hidden="true"></span><span class="option-copy"><strong data-i18n="symbols">Caractères spéciaux</strong></span><span class="option-symbol">#&amp;</span></label>
+                    </div>
+                </div>
+
+                <button type="button" id="generate-button" class="btn btn-primary generate-button" data-i18n="generate">Générer un mot de passe</button>
+
+                <div class="generated-result-block">
+                    <div class="generated-result-heading"><div><h3 data-i18n="generatedTitle">Mot de passe généré</h3></div></div>
+                    <div class="generated-password-row">
+                        <output id="generated-password" class="generated-password" aria-live="polite" data-i18n="generatedPlaceholder">Votre mot de passe apparaîtra ici</output>
+                        <button type="button" id="copy-password" class="copy-button" aria-label="Copier le mot de passe généré" data-i18n="copy" data-i18n-aria-label="copy">Copier</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="assets/images/blanc.svg" alt="Key'Security" class="footer-logo">
+                    <p data-i18n="footerDescription">Analysez, renforcez et protégez vos mots de passe.</p>
+                </div>
+                <div class="footer-contact">
+                    <span class="footer-label" data-i18n="footerQuestion">UNE QUESTION ?</span>
+                    <a href="mailto:yohanabraham121@gmail.com" class="footer-contact-link"><span data-i18n="contact">Me contacter</span><span class="footer-arrow">↗</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright" data-i18n="copyright">© 2026 Key'Security. Tous droits réservés.</p>
+                <p class="footer-author"><span data-i18n="author">Conçu et développé par</span> <span>Yohan ABRAHAM</span></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

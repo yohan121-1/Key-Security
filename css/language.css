@@ -1,0 +1,254 @@
+/* KEY'SECURITY — Sélecteur de langue */
+
+/* Le menu est positionné par rapport à la barre de navigation. */
+.navbar { position: relative; }
+
+/* Bouton unique en forme de pilule : contour autour du drapeau ET du nom. */
+.navbar > #language-toggle.language-toggle {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    gap: 9px !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: 190px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 5px 15px 5px 6px !important;
+    margin: 0 !important;
+    border: 1px solid var(--border-highlight, rgba(255,255,255,.2)) !important;
+    border-radius: 9999px !important;
+    overflow: visible !important;
+    background: var(--surface-light, #19232D) !important;
+    color: var(--text, #E8EDF0) !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    box-shadow: 0 3px 12px rgba(0,0,0,.18) !important;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.navbar > #language-toggle.language-toggle:hover {
+    background: var(--surface-hover, #202D38) !important;
+    border-color: var(--primary, #168C91) !important;
+    transform: translateY(-1px);
+}
+
+/* Petit médaillon rond contenant un vrai fichier drapeau SVG. */
+#language-toggle .language-toggle-flag {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    flex: 0 0 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255,255,255,.18) !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,.08) !important;
+}
+
+#language-toggle .language-toggle-flag img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+}
+
+#language-toggle .language-toggle-name {
+    display: inline-block !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: inherit !important;
+    font: inherit !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+/* Menu déroulant des langues. */
+.language-menu {
+    position: absolute;
+    z-index: 1200;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(320px, calc(100vw - 32px));
+    max-height: min(420px, 70vh);
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid var(--border-highlight, rgba(255,255,255,.2));
+    border-radius: 14px;
+    background: #111820;
+    box-shadow: 0 20px 55px rgba(0,0,0,.45);
+}
+.language-menu[hidden], .language-overlay[hidden] { display: none !important; }
+.language-menu-title {
+    padding: 8px 10px 12px;
+    color: var(--secondary, #A0ABB5);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+.language-menu-options, .language-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px 10px;
+    border: 1px solid var(--border, rgba(255,255,255,.12));
+    border-radius: 9px;
+    background: rgba(255,255,255,.025);
+    color: var(--text, #E8EDF0);
+    text-align: start;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+.language-option:hover, .language-option:focus-visible {
+    background: rgba(22,140,145,.12);
+    border-color: var(--primary, #168C91);
+}
+.language-option-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 50%;
+}
+.language-option-flag-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.language-option-name { min-width: 0; }
+
+/* Écran de sélection à la première visite. */
+.language-overlay {
+    position: fixed;
+    z-index: 3000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: 24px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(22,140,145,.17), transparent 55%),
+        rgba(5,9,13,.97);
+    backdrop-filter: blur(20px);
+}
+.language-selection-card {
+    width: min(650px, 100%);
+    padding: clamp(25px, 5vw, 48px);
+    border: 1px solid var(--border-highlight, rgba(255,255,255,.2));
+    border-radius: 22px;
+    background: linear-gradient(145deg, #16212a, #10171e 75%);
+    box-shadow: 0 25px 80px rgba(0,0,0,.4);
+    text-align: center;
+}
+.language-selection-logo {
+    width: min(235px, 65%);
+    max-height: 75px;
+    object-fit: contain;
+    margin-bottom: 30px;
+}
+.language-selection-card .gold-divider { margin: 0 auto 20px; }
+.language-selection-card h1 {
+    margin-bottom: 10px;
+    font-size: clamp(25px, 4vw, 34px);
+}
+.language-selection-card > p {
+    margin: 0 auto 28px;
+    max-width: 440px;
+    font-size: 14px;
+}
+.language-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.language-selection-card .language-option {
+    min-height: 56px;
+    padding: 13px 15px;
+    font-size: 14px;
+}
+body.language-selection-open { overflow: hidden; }
+
+/* Adaptation RTL pour l'arabe. */
+html[dir="rtl"] body { text-align: right; }
+html[dir="rtl"] .navbar { direction: rtl; }
+html[dir="rtl"] .hero,
+html[dir="rtl"] .hero-content,
+html[dir="rtl"] .hero-visual { direction: rtl; }
+html[dir="rtl"] .hero-content .gold-divider { margin-left: auto; margin-right: 0; }
+html[dir="rtl"] .hero-buttons { flex-direction: row-reverse; justify-content: flex-end; }
+html[dir="rtl"] .carousel-message { align-items: flex-start; text-align: right; }
+html[dir="rtl"] .section-heading { text-align: center; }
+html[dir="rtl"] .footer-main,
+html[dir="rtl"] .footer-bottom { direction: rtl; }
+html[dir="rtl"] .footer-brand,
+html[dir="rtl"] .footer-contact { align-items: flex-end; }
+html[dir="rtl"] .footer-logo { object-position: right center; }
+html[dir="rtl"] .language-menu { right: auto; left: 0; }
+
+/* Le début du titre du hero conserve sa couleur claire. */
+.hero h1 .hero-title-main { color: var(--text, #E8EDF0); }
+
+@media (max-width: 800px) {
+    .navbar > #language-toggle.language-toggle {
+        height: 42px !important;
+        min-height: 42px !important;
+        gap: 7px !important;
+        padding-right: 11px !important;
+        font-size: 12px !important;
+    }
+    #language-toggle .language-toggle-flag {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        flex-basis: 32px !important;
+    }
+    .language-menu { top: calc(100% + 10px); right: 0; }
+    html[dir="rtl"] .language-menu { left: 0; right: auto; }
+}
+
+@media (max-width: 520px) {
+    .navbar > #language-toggle.language-toggle {
+        height: 38px !important;
+        min-height: 38px !important;
+        gap: 6px !important;
+        padding-right: 9px !important;
+    }
+    #language-toggle .language-toggle-flag {
+        width: 28px !important;
+        height: 28px !important;
+        min-width: 28px !important;
+        flex-basis: 28px !important;
+    }
+    .language-options, .language-menu-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .language-option { gap: 7px; padding: 10px 8px; font-size: 12px; }
+}
